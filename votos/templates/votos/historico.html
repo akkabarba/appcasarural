@@ -1,0 +1,16 @@
+{% extends "votos/base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Histórico</h3>
+  <ul>
+    {% for r in resultados %}
+      <li>
+        <b>{{ r.day }}</b> — MVP: <b>{{ r.mvp.name }}</b> ({{ r.mvp_avg|floatformat:2 }}) ·
+        Decepción: <b>{{ r.flop.name }}</b> ({{ r.flop_avg|floatformat:2 }})
+      </li>
+    {% empty %}
+      <li>Aún no hay resultados.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

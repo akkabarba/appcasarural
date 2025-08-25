@@ -1,0 +1,49 @@
+{% extends "votos/base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Panel admin — {{ today }}</h3>
+  <p>Votantes completados: <b>{{ completados }}</b> / <b>{{ total_participantes }}</b></p>
+
+  <table style="width:100%; border-collapse:collapse; margin:12px 0;">
+    <thead>
+      <tr>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:6px;">Participante</th>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:6px;">Estado</th>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:6px;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in tabla %}
+      <tr>
+        <td style="padding:6px;">{{ row.p.name }}</td>
+        <td style="padding:6px;">
+          {% if row.completo %}
+            ✅ Enviado
+          {% else %}
+            ⏳ Pendiente ({{ row.total_votos }} votos guardados)
+          {% endif %}
+        </td>
+        <td style="padding:6px;">
+          <form method="post" action="{% url 'reset_votante' row.p.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Borrar votos / Permitir revotar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if ya_revelado %}
+    <p class="ok">Resultado de hoy ya revelado. <a href="{% url 'historico' %}">Ver histórico</a></p>
+  {% else %}
+    {% if todos_completos %}
+      <form method="post" action="{% url 'revelar' %}">{% csrf_token %}
+        <input type="submit" value="Revelar MVP de hoy">
+      </form>
+    {% else %}
+      <p class="warn">Aún faltan votos (cuando todos envíen, podrás revelar).</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

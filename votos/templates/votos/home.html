@@ -1,0 +1,10 @@
+{% extends "votos/base.html" %}
+{% block content %}
+<div class="card">
+  <h2>¡Bienvenido!</h2>
+  <p>Vota cada día al resto del grupo (1–10). Cuando todos hayáis votado, el admin revelará el MVP y la Decepción del día.</p>
+  {% if not me %}
+    <p><a href="{% url 'login' %}"><button>Entrar con código</button></a></p>
+  {% endif %}
+</div>
+{% endblock %}

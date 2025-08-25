@@ -1,0 +1,23 @@
+{% extends "votos/base.html" %}
+{% load extras %}
+{% block content %}
+<div class="card">
+  <h3>Votación de hoy ({{ today }})</h3>
+
+  {% if envio_hecho %}
+    <p class="ok">Ya enviaste tu votación de hoy. Si te equivocaste, pide al admin que te permita revotar.</p>
+  {% endif %}
+
+  <form method="post" action="{% url 'enviar_votacion' %}">{% csrf_token %}
+    {% for p in participantes %}
+      <div class="row">
+        <div style="width:220px">{{ p.name }}</div>
+        <input {% if envio_hecho %}disabled{% endif %} type="number" name="score_{{ p.id }}" min="1" max="10" value="{{ prev|get_item:p.id }}" required>
+      </div>
+    {% endfor %}
+    {% if not envio_hecho %}
+      <p><input type="submit" value="Enviar votación"></p>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

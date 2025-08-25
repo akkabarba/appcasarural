@@ -1,0 +1,10 @@
+{% extends "votos/base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Entrar</h3>
+  <form method="post">{% csrf_token %}
+    <label>Código/PIN: <input name="code" required></label>
+    <input type="submit" value="Entrar">
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MVP Rural</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 24px auto; padding: 0 12px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .card { border:1px solid #ddd; border-radius:10px; padding:16px; margin:12px 0; }
+    button, input[type=submit] { padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer; }
+    input[type=number] { width:60px; }
+    .row { display:flex; gap:8px; align-items:center; margin:6px 0; }
+    .ok { color:green; }
+    .warn { color:#b37a00; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'home' %}">🏕️ MVP Rural</a>
+    <nav>
+      {% if me %}
+        <a href="{% url 'hoy' %}">Hoy</a> |
+        <a href="{% url 'historico' %}">Histórico</a>
+        {% if me.is_admin %} | <a href="{% url 'admin_panel' %}">Admin</a>{% endif %}
+        | <a href="{% url 'logout' %}">Salir ({{ me.name }})</a>
+      {% else %}
+        <a href="{% url 'login' %}">Entrar</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% if messages %}
+    {% for m in messages %}
+      <div class="card {% if m.tags == 'success' %}ok{% elif m.tags == 'error' %}warn{% endif %}">{{ m }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
